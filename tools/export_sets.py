@@ -13,7 +13,7 @@ from mkfontpack import SETS
 DESCRIPTIONS = {
     "ascii": "ASCII",
     "latin1": "Latin-1 (ASCII and Latin-1 Supplement)",
-    "cyrillic": "Cyrillic (basic)",
+    "cyrillic": "Cyrillic (basic, and Ukrainian Ґ ґ)",
     "greek": "Greek and Coptic",
     "cjk-punct": "CJK punctuation and fullwidth forms",
     "kana": "Hiragana and Katakana",

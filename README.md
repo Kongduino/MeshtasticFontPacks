@@ -105,12 +105,31 @@ the 12 keys. On the T-Deck Pro, Alt+Space switches the compose screen to 한, an
 digits type the 나랏글 keys: W E R (1 2 3) ㄱ ㄴ ㅏㅓ, S D F (4 5 6) ㄹ ㅁ ㅗㅜ, Z X C (7 8 9) ㅅ ㅇ ㅣ, A (*) 획추가, mic (0)
 ㅡ, Q (#) 쌍자음. On the T5 E-Paper's touch screen, the 12 keys are tapped (any of a key's three cells).
 
+## Cyrillic input
+
+Russian and Ukrainian, with a pack that has the `cyrillic` set (U+0400..U+045F, Ґ ґ), or on a build whose built-in font
+has Cyrillic (`OLED_RU`, `OLED_UA`). The on-screen keyboard has the phones' ЙЦУКЕН rows, ten letters wide:
+
+```
+й ц у к е н г ш щ з      long press: е → ё є, и → і ї, ь → ъ, г → ґ,
+ф ы в а п р о л д ж      and the top row's digit (1 to 0); a popup when there are several
+я ч с м и т ь б ю х
+^ э . , ? ! - ' " EN     ^: one capital, pressed twice all capitals (^^), a third time off; EN: back to the letters
+```
+
+On the T-Deck Pro the letter keys type the Russian PC layout (Q W E R … → й ц у к …, Shift for capitals). The letters
+without a key of their own come after the mic key, which shows them: mic, then H J E B U O M I Y R G for х ж э б ю ё ъ
+і ї є ґ. Esc, or mic again, cancels.
+
 ## Input modes
 
-Every build has both input methods, and each shows only when what it needs is installed: strokes with
-`/fonts/strokes.msd`, 한 with a pack that has Hangul. The mode key (`;` on the on-screen keyboard, Alt+Space on the
-T-Deck Pro) goes from the letters to 筆, then 한, then back to the letters, skipping a mode that isn't installed. A
-board short of flash can leave one out (`-DFONTPACK_INPUT_STROKES=0` or `-DFONTPACK_INPUT_HANGUL=0`).
+Every build has the three input methods, and each shows only when what it needs is installed: strokes with
+`/fonts/strokes.msd`, 한 with a pack that has Hangul, Кир with Cyrillic in a pack or the built-in font. On the
+on-screen keyboard each has its own key on the letters' layout, `;` for 筆, `,` for Кир (К on a small screen) and `?`
+for 한, and each layout has an EN key back to the letters; a long press types the key's own character, and a long press
+on `.` the punctuation the mode keys replaced (`,` `?` `/`). On the T-Deck Pro, Alt+Space goes from the letters to 筆,
+한, Кир, then back to the letters, skipping a mode that isn't installed. A board short of flash can leave one out (`-DFONTPACK_INPUT_STROKES=0`,
+`-DFONTPACK_INPUT_HANGUL=0` or `-DFONTPACK_INPUT_CYRILLIC=0`).
 
 ## Firmware
 

@@ -43,7 +43,7 @@ def charset(codec, lo, hi, leads=range(0xA1, 0xFF), trails=range(0xA1, 0xFF)):
 SETS = {
     "ascii": lambda: list(range(0x20, 0x7F)),
     "latin1": lambda: list(range(0x20, 0x7F)) + list(range(0xA0, 0x100)),
-    "cyrillic": lambda: list(range(0x400, 0x460)),
+    "cyrillic": lambda: list(range(0x400, 0x460)) + [0x490, 0x491],  # and Ukrainian Ґ ґ
     "greek": lambda: list(range(0x370, 0x400)),
     "cjk-punct": lambda: list(range(0x3000, 0x3040)) + list(range(0xFF00, 0xFFF0)),
     "kana": lambda: list(range(0x3040, 0x3100)),
