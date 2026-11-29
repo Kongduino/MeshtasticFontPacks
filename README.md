@@ -108,13 +108,13 @@ digits type the 나랏글 keys: W E R (1 2 3) ㄱ ㄴ ㅏㅓ, S D F (4 5 6) ㄹ 
 ## Cyrillic input
 
 Russian and Ukrainian, with a pack that has the `cyrillic` set (U+0400..U+045F, Ґ ґ), or on a build whose built-in font
-has Cyrillic (`OLED_RU`, `OLED_UA`). The on-screen keyboard has the phones' ЙЦУКЕН rows, ten letters wide:
+has Cyrillic (`OLED_RU`, `OLED_UA`). The on-screen keyboard has the phones' ЙЦУКЕН rows, eleven letters wide:
 
 ```
-й ц у к е н г ш щ з      long press: е → ё є, и → і ї, ь → ъ, г → ґ,
-ф ы в а п р о л д ж      and the top row's digit (1 to 0); a popup when there are several
-я ч с м и т ь б ю х
-^ э . , ? ! - ' " EN     ^: one capital, pressed twice all capitals (^^), a third time off; EN: back to the letters
+й ц у к е н г ш щ з х ←    long press: е → ё є, и → і ї, ь → ъ, г → ґ,
+ф ы в а п р о л д ж э ↵    and the top row's digit (1 to 0); a popup when there are several
+^ я ч с м и т ь б ю . ␣    ^: one capital, pressed twice all capitals (^^), a third time off
+, ? ! - ' " : ; ( ) EN ✕   EN: back to the letters
 ```
 
 On the T-Deck Pro the letter keys type the Russian PC layout (Q W E R … → й ц у к …, Shift for capitals). The letters
@@ -125,9 +125,17 @@ without a key of their own come after the mic key, which shows them: mic, then H
 
 Every build has the three input methods, and each shows only when what it needs is installed: strokes with
 `/fonts/strokes.msd`, 한 with a pack that has Hangul, Кир with Cyrillic in a pack or the built-in font. On the
-on-screen keyboard each has its own key on the letters' layout, `;` for 筆, `,` for Кир (К on a small screen) and `?`
-for 한, and each layout has an EN key back to the letters; a long press types the key's own character, and a long press
-on `.` the punctuation the mode keys replaced (`,` `?` `/`). On the T-Deck Pro, Alt+Space goes from the letters to 筆,
+on-screen keyboard each has its own key on the letters' layout, and each layout has an EN key back to the letters:
+
+```
+1 2 3 4 5 6 7 8 9 0 - ←
+q w e r t y u i o p @ ↵
+a s d f g h j k l 筆 ' ␣    筆 in place of ;
+z x c v b n m . К 한 / ✕    К (Кир) and 한 in place of , and ?; ✕ is ESC where "ESC" doesn't fit
+```
+
+A long press on a mode key types its own character, and a long press on `.` the punctuation the mode keys replaced
+(`,` `?`). On the T-Deck Pro, Alt+Space goes from the letters to 筆,
 한, Кир, then back to the letters, skipping a mode that isn't installed. A board short of flash can leave one out (`-DFONTPACK_INPUT_STROKES=0`,
 `-DFONTPACK_INPUT_HANGUL=0` or `-DFONTPACK_INPUT_CYRILLIC=0`).
 
