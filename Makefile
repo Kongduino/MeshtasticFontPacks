@@ -71,6 +71,25 @@ $(NOTO_KR):
 	mkdir -p fonts/noto-cjk-kr
 	curl -sfL -o $@ $(NOTO_URL)/Korean/NotoSansCJKkr-Regular.otf
 
+# Cyrillic packs, Russian and Ukrainian (make cyr16 cyr24): GNU Unifont at 16 px; Noto Sans at 24 px (Noto Sans CJK has
+# only the Russian letters)
+NOTO_SANS = fonts/noto-sans/NotoSans-Regular.ttf
+
+cyr16: out/cyr16.mfp
+cyr24: out/cyr24.mfp
+
+out/cyr16.mfp: tools/mkfontpack.py $(UNIFONT)
+	$(PY) tools/mkfontpack.py --font $(UNIFONT) --size 16 --set cyrillic --name cyr16 \
+		--license "OFL-1.1 OR GPL-2.0-or-later WITH Font-exception-2.0" --source "GNU Unifont $(UNIFONT_VERSION)" --out $@
+
+out/cyr24.mfp: tools/mkfontpack.py $(NOTO_SANS)
+	$(PY) tools/mkfontpack.py --font $(NOTO_SANS) --size 24 --set cyrillic --name cyr24 --license OFL-1.1 \
+		--source "Noto Sans 2.015 (github.com/notofonts/latin-greek-cyrillic)" --out $@
+
+$(NOTO_SANS):
+	mkdir -p fonts/noto-sans
+	curl -sfL -o $@ https://github.com/notofonts/notofonts.github.io/raw/main/fonts/NotoSans/hinted/ttf/NotoSans-Regular.ttf
+
 # Japanese packs, with Japanese glyph forms (the zh packs above draw many kanji the Chinese way): JIS level 1 and 2 kanji,
 # kana, half-width katakana (make ja12 k8x12 ja24)
 #   ja12   Fusion Pixel 12 px, Japanese variant
@@ -152,4 +171,4 @@ test: all
 clean:
 	rm -rf out/*
 
-.PHONY: all test clean cjk16 cjk12full cjk24 hangul24 ja12 k8x12 ja24 strokes test-strokes
+.PHONY: all test clean cjk16 cjk12full cjk24 hangul24 cyr16 cyr24 ja12 k8x12 ja24 strokes test-strokes
