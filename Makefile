@@ -26,7 +26,7 @@ out/astral2.mfp: tools/mkfontpack.py $(FONT)
 # 16 px pack for larger screens (e-ink): GNU Unifont, full CJK (make cjk16)
 UNIFONT_VERSION = 18.0.01
 UNIFONT = fonts/unifont/unifont-$(UNIFONT_VERSION).otf
-CJK_SETS = latin1,cjk-punct,kana,hangul-ksx1001,hanzi-gb2312,hanzi-big5,kanji-jis0208,hkscs
+CJK_SETS = latin1,cjk-punct,kana,hangul,hanzi-gb2312,hanzi-big5,kanji-jis0208,hkscs
 
 cjk16: out/cjk16.mfp
 
