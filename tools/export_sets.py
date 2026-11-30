@@ -21,6 +21,8 @@ DESCRIPTIONS = {
     "hangul-ksx1001": "Hangul syllables of KS X 1001 (the 2350 common ones)",
     "hanzi-gb2312": "Simplified Chinese: the hanzi of GB2312",
     "kanji-jis0208": "Japanese: the kanji of JIS X 0208",
+    "jis0208": "Japanese: all of JIS X 0208 (kanji, kana, symbols such as ※ → … ℃ ★)",
+    "cp932": "Japanese, Windows (CP932): JIS X 0208, the NEC and IBM extensions (① ㈱ 髙), half-width katakana",
     "hanzi-big5": "Traditional Chinese: the hanzi of Big5",
     "hkscs": "Hong Kong: Big5-HKSCS (Big5 and the HKSCS supplement, Cantonese characters)",
     "cjk-all": "CJK Unified Ideographs (all 20992)",
