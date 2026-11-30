@@ -58,10 +58,12 @@ tools/mkfontpack.py --font k8x12.bdf --size 12 --set all \
     --name k8x12 --license "free (k8x12.txt)" --source "k8x12 (Num Kadoma)" --out out/k8x12.mfp
 ```
 
-The packs above take their kanji from Chinese fonts, so many are drawn the Chinese way. Three Japanese packs (JIS level 1
+The packs above take their kanji from Chinese fonts, so many are drawn the Chinese way. Four Japanese packs (JIS level 1
 and 2 with its symbols, the Windows extensions, kana, half-width katakana) have Japanese forms: `make k8x12` (the BDF font, 90 KB, for 128 x 64 OLEDs: its kana
-sit well next to the built-in ArialMT_Plain_10), `make ja12` (Fusion Pixel's Japanese variant, 136 KB) and `make ja24`
-(Noto Sans CJK JP, 482 KB, for large screens). All three are in `fontpacks_samples`.
+sit well next to the built-in ArialMT_Plain_10), `make ja12` (Fusion Pixel's Japanese variant, 136 KB), `make ja16`
+(Unifont's Japanese build, 233 KB, the size of `cjk16`) and `make ja24` (Noto Sans CJK JP, 482 KB, for large screens). All
+four are in `fontpacks_samples`. Installed beside `cjk16`, `ja16` gives the kanji their Japanese forms in the color UI
+(MUI), and `cjk16` the characters it doesn't have.
 
 [FontPackBuilder](https://github.com/Kongduino/FontPackBuilder) is a macOS app that does the same with a glyph editor;
 `tools/export_sets.py` writes the named sets for it, so both select the same characters.

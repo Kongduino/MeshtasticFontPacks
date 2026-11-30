@@ -102,9 +102,11 @@ JA_SETS = latin1,cjk-punct,kana,jis0208,cp932
 K8X12_VERSION = 2021-05-05
 K8X12 = fonts/k8x12/k8x12.bdf
 NOTO_JP = fonts/noto-cjk-jp/NotoSansCJKjp-Regular.otf
+UNIFONT_JP = fonts/unifont/unifont_jp-$(UNIFONT_VERSION).otf
 
 ja12: out/ja12.mfp
 k8x12: out/k8x12.mfp
+ja16: out/ja16.mfp
 ja24: out/ja24.mfp
 
 out/ja12.mfp: tools/mkfontpack.py $(FONT)
@@ -116,6 +118,11 @@ out/k8x12.mfp: tools/mkfontpack.py $(K8X12)
 		--license "free (k8x12.txt: use, copy and distribute, modified or not)" \
 		--source "k8x12 $(K8X12_VERSION) (Num Kadoma, littlelimit.net)" --out $@
 
+# Unifont's Japanese build: the kanji in Japanese forms, the size of cjk16 (the body text of a 320 x 480 color screen)
+out/ja16.mfp: tools/mkfontpack.py $(UNIFONT_JP)
+	$(PY) tools/mkfontpack.py --font $(UNIFONT_JP) --size 16 --set $(JA_SETS) --name ja16 \
+		--license "OFL-1.1 OR GPL-2.0-or-later WITH Font-exception-2.0" --source "GNU Unifont $(UNIFONT_VERSION) (Japanese)" --out $@
+
 out/ja24.mfp: tools/mkfontpack.py $(NOTO_JP)
 	$(PY) tools/mkfontpack.py --font $(NOTO_JP) --size 24 --set $(JA_SETS) --name ja24 --license OFL-1.1 \
 		--source "Noto Sans CJK JP $(NOTO_VERSION) (github.com/notofonts/noto-cjk)" --out $@
@@ -126,6 +133,10 @@ $(K8X12):
 	unzip -o -q fonts/k8x12/k8x12_bdf.zip -d fonts/k8x12
 	rm fonts/k8x12/k8x12_bdf.zip
 	touch $@
+
+$(UNIFONT_JP):
+	mkdir -p fonts/unifont
+	curl -sfL -o $@ https://unifoundry.com/pub/unifont/unifont-$(UNIFONT_VERSION)/font-builds/unifont_jp-$(UNIFONT_VERSION).otf
 
 $(NOTO_JP):
 	mkdir -p fonts/noto-cjk-jp
