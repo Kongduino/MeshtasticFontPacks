@@ -2,7 +2,8 @@
 //
 //   fpview -i pack.mfp                 header, metadata, CRC
 //   fpview -c pack.mfp                 look up and read every glyph the ranges declare
-//   -n                                 don't copy the metrics table to RAM (the reader then reads it from the file)
+//   -n                                 keep the metrics table and the lookup index out of RAM (the reader then searches
+//                                      the file, as without them)
 //   fpview [-w 128] [-o out.pbm] pack.mfp "text"   lay the text out on a screen that wide, as text art (and a PBM)
 //   fpview ... pack.mfp -f file.txt    the same with the text of a file
 //
@@ -233,6 +234,11 @@ int main(int argc, char **argv)
     static uint8_t metrics[65535 * 5];
     if (metrics_in_ram && !fp_load_metrics(&pack, metrics, sizeof(metrics))) {
         fprintf(stderr, "%s: can't read the metrics table\n", path);
+        return 1;
+    }
+    uint8_t *index = metrics_in_ram ? malloc(fp_index_size(&pack)) : NULL;
+    if (metrics_in_ram && (!index || !fp_load_index(&pack, index, fp_index_size(&pack)))) {
+        fprintf(stderr, "%s: can't read the lookup index\n", path);
         return 1;
     }
     if (mode == 'i')
