@@ -206,6 +206,10 @@ static int press_vowel(hg_state *s, hg_key key, uint32_t out[HG_MAX_OUT])
 
     int n = 0;
     uint16_t initial = 0;
+    // The syllable as it was, when its finals move to the next one: a backspace there gives it back
+    hg_syllable prev = {0, 0, 0, 0, 0, 0};
+    if (s->vowel && s->initial && s->final1)
+        prev = (hg_syllable){s->initial, s->vowel, s->final1, s->final2, s->last, s->vowel_key};
     if (s->vowel && s->initial && s->final2) {
         // The last final starts the next syllable
         out[0] = syllable(s->initial, s->vowel, s->final1);
@@ -224,6 +228,7 @@ static int press_vowel(hg_state *s, hg_key key, uint32_t out[HG_MAX_OUT])
     s->vowel = letter;
     s->last = PART_VOWEL;
     s->vowel_key = (uint8_t)key;
+    s->prev = prev;
     return n;
 }
 
@@ -284,7 +289,7 @@ int hg_press(hg_state *s, hg_key key, uint32_t out[HG_MAX_OUT])
     }
 }
 
-bool hg_backspace(hg_state *s)
+hg_backspace_result hg_backspace(hg_state *s)
 {
     if (s->final2) {
         s->final2 = 0;
@@ -301,6 +306,17 @@ bool hg_backspace(hg_state *s)
                                      : part == O || part == U || part == YO || part == YU ? HG_KEY_OU
                                      : part == EU                                         ? HG_KEY_EU
                                                                                           : HG_KEY_I);
+        } else if (s->prev.vowel) {
+            // The vowel that took the finals of the syllable before: that one is composed again
+            const hg_syllable prev = s->prev;
+            hg_init(s);
+            s->initial = prev.initial;
+            s->vowel = prev.vowel;
+            s->final1 = prev.final1;
+            s->final2 = prev.final2;
+            s->last = prev.last;
+            s->vowel_key = prev.vowel_key;
+            return HG_BACKSPACE_REJOINED;
         } else {
             s->last = s->initial ? PART_INITIAL : PART_NONE;
         }
@@ -308,7 +324,7 @@ bool hg_backspace(hg_state *s)
         s->initial = 0;
         s->last = PART_NONE;
     } else {
-        return false;
+        return HG_BACKSPACE_NONE;
     }
-    return true;
+    return HG_BACKSPACE_DONE;
 }

@@ -37,8 +37,9 @@ static void type(const char *keys, char *text)
             n += hg_flush(&s, cps + n);
             cps[n++] = ' ';
         } else if (*k == '<') {
-            if (!hg_backspace(&s) && n > 0)
-                n--;
+            const hg_backspace_result r = hg_backspace(&s);
+            if ((r == HG_BACKSPACE_NONE || r == HG_BACKSPACE_REJOINED) && n > 0)
+                n--; // the last character typed, or the syllable now composed again
         } else {
             const char *at = strchr(keypad, *k);
             n += hg_press(&s, (hg_key)(at - keypad), cps + n);
@@ -156,6 +157,13 @@ int main(void)
     expect("8*32104<<", "한ㄱ");
     expect("8*32104<<<", "한");
     expect("8*32104<<<<", "");
+
+    // A vowel that took the finals of the syllable before, deleted: that syllable comes back, being composed
+    expect("8*3210466<", "한글");
+    expect("8*3210466<3", "한그라");
+    expect("2*3413<", "닭");
+    expect("2*341663<<", "닭");
+    expect("1327**3<", "간ㅊ");
 
     printf("%d tests, %d failures\n", count, failures);
     return failures ? 1 : 0;

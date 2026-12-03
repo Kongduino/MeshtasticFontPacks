@@ -41,11 +41,20 @@ typedef enum {
 // their own (Hangul Compatibility Jamo, U+3131..U+3163)
 #define HG_MAX_OUT 4
 
-// The syllable being composed: its letters as Compatibility Jamo code points, 0 when absent
+// A syllable's letters as Compatibility Jamo code points, 0 when absent
 typedef struct {
     uint16_t initial, vowel, final1, final2;
     uint8_t last;      // the part typed last (what 획추가 and 쌍자음 change)
     uint8_t vowel_key; // the key that typed the vowel (to switch it when pressed again)
+} hg_syllable;
+
+// The syllable being composed and, when its vowel took the final consonants of the one before (글 + ㅜ → 그루), that
+// one as it was: deleting the vowel gives it back (그루 → 글), as on the phone
+typedef struct {
+    uint16_t initial, vowel, final1, final2;
+    uint8_t last;      // the part typed last (what 획추가 and 쌍자음 change)
+    uint8_t vowel_key; // the key that typed the vowel (to switch it when pressed again)
+    hg_syllable prev;  // prev.vowel is 0 when there's none
 } hg_state;
 
 void hg_init(hg_state *s);
@@ -56,8 +65,16 @@ int hg_press(hg_state *s, hg_key key, uint32_t out[HG_MAX_OUT]);
 // The text being composed: at most 2 code points (a syllable, and a final shown after it), their count
 int hg_composing(const hg_state *s, uint32_t out[HG_MAX_OUT]);
 
-// Removes the last letter of the text being composed; false when there's none (the caller deletes text instead)
-bool hg_backspace(hg_state *s);
+// hg_backspace's results
+typedef enum {
+    HG_BACKSPACE_NONE = 0, // nothing was being composed: the caller deletes text instead
+    HG_BACKSPACE_DONE,     // the last letter of the text being composed was removed
+    HG_BACKSPACE_REJOINED, // ... and the syllable before, finished when a vowel took its finals, is being composed
+                           // again: the caller deletes the last character it finished (그루 → 글, not 그ㄹ)
+} hg_backspace_result;
+
+// Removes the last letter of the text being composed
+hg_backspace_result hg_backspace(hg_state *s);
 
 // Finishes the text being composed (before a space, punctuation, or leaving Korean): its code points, their count
 int hg_flush(hg_state *s, uint32_t out[HG_MAX_OUT]);
