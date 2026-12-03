@@ -1,6 +1,6 @@
 // Meshtastic Stroke Dictionary (.msd) reader, format version 1: see strokedict.h and STROKES.md
-#include "strokedict.h"
 #include "fontpack.h" // fp_crc32
+#include "strokedict.h"
 
 #include <string.h>
 
@@ -81,8 +81,7 @@ sd_result sd_open(sd_dict *dict, sd_read_fn read, void *ctx, uint32_t store_size
     if (rd16(h + 6) < SD_HEADER_SIZE || size > store_size || size < rd16(h + 6) || dict->entry_count == 0 ||
         dict->top_depth > SD_MAX_TOP_DEPTH || dict->top_k == 0 || dict->top_k > SD_MAX_TOP_K || dict->max_strokes == 0 ||
         dict->max_strokes > SD_MAX_STROKES || (uint64_t)dict->entry_count * 7 > dict->entries_size ||
-        !inside(dict->entries_offset, dict->entries_size, size) ||
-        !inside(dict->checkpoints_offset, checkpoints * 4, size) ||
+        !inside(dict->entries_offset, dict->entries_size, size) || !inside(dict->checkpoints_offset, checkpoints * 4, size) ||
         !inside(dict->top_offset, (uint64_t)top_slots(dict->top_depth) * dict->top_k * 3, size) ||
         !inside(dict->meta_offset, dict->meta_size, size))
         return SD_ERR_FORMAT;
