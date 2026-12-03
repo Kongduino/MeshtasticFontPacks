@@ -54,7 +54,10 @@ SETS = {
     "latin1": lambda: list(range(0x20, 0x7F)) + list(range(0xA0, 0x100)),
     "cyrillic": lambda: list(range(0x400, 0x460)) + [0x490, 0x491],  # and Ukrainian Ґ ґ
     "greek": lambda: list(range(0x370, 0x400)),
-    "cjk-punct": lambda: list(range(0x3000, 0x3040)) + list(range(0xFF00, 0xFFF0)),
+    # CJK punctuation, fullwidth forms, and the general punctuation CJK text uses too (“ ” — … ※ ‰): U+2010-205E,
+    # without the separators, bidirectional marks and spaces in and around it (U+2000-200F, U+2028-202F, U+205F-206F)
+    "cjk-punct": lambda: (list(range(0x2010, 0x2028)) + list(range(0x2030, 0x205F)) + list(range(0x3000, 0x3040))
+                          + list(range(0xFF00, 0xFFF0))),
     "kana": lambda: list(range(0x3040, 0x3100)),
     # All 11172 syllables, and the letters on their own (Compatibility Jamo: keys, and a syllable being typed)
     "hangul": lambda: list(range(0x3131, 0x318F)) + list(range(0xAC00, 0xD7A4)),

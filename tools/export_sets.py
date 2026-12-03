@@ -15,7 +15,7 @@ DESCRIPTIONS = {
     "latin1": "Latin-1 (ASCII and Latin-1 Supplement)",
     "cyrillic": "Cyrillic (basic, and Ukrainian Ґ ґ)",
     "greek": "Greek and Coptic",
-    "cjk-punct": "CJK punctuation and fullwidth forms",
+    "cjk-punct": "CJK punctuation, fullwidth forms, and general punctuation (“ ” — … ※)",
     "kana": "Hiragana and Katakana",
     "hangul": "Hangul: all 11172 syllables and the letters (Compatibility Jamo)",
     "hangul-ksx1001": "Hangul syllables of KS X 1001 (the 2350 common ones)",
