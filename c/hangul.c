@@ -7,12 +7,46 @@ enum { PART_NONE, PART_INITIAL, PART_VOWEL, PART_FINAL1, PART_FINAL2 };
 
 // Compatibility Jamo letters
 enum {
-    G = 0x3131, GG = 0x3132, N = 0x3134, D = 0x3137, DD = 0x3138, R = 0x3139, M = 0x3141, B = 0x3142, BB = 0x3143,
-    S = 0x3145, SS = 0x3146, NG = 0x3147, J = 0x3148, JJ = 0x3149, CH = 0x314A, K = 0x314B, T = 0x314C, P = 0x314D,
+    G = 0x3131,
+    GG = 0x3132,
+    N = 0x3134,
+    D = 0x3137,
+    DD = 0x3138,
+    R = 0x3139,
+    M = 0x3141,
+    B = 0x3142,
+    BB = 0x3143,
+    S = 0x3145,
+    SS = 0x3146,
+    NG = 0x3147,
+    J = 0x3148,
+    JJ = 0x3149,
+    CH = 0x314A,
+    K = 0x314B,
+    T = 0x314C,
+    P = 0x314D,
     H = 0x314E,
-    A = 0x314F, AE = 0x3150, YA = 0x3151, YAE = 0x3152, EO = 0x3153, E = 0x3154, YEO = 0x3155, YE = 0x3156, O = 0x3157,
-    WA = 0x3158, WAE = 0x3159, OE = 0x315A, YO = 0x315B, U = 0x315C, WO = 0x315D, WE = 0x315E, WI = 0x315F, YU = 0x3160,
-    EU = 0x3161, UI = 0x3162, I = 0x3163
+    A = 0x314F,
+    AE = 0x3150,
+    YA = 0x3151,
+    YAE = 0x3152,
+    EO = 0x3153,
+    E = 0x3154,
+    YEO = 0x3155,
+    YE = 0x3156,
+    O = 0x3157,
+    WA = 0x3158,
+    WAE = 0x3159,
+    OE = 0x315A,
+    YO = 0x315B,
+    U = 0x315C,
+    WO = 0x315D,
+    WE = 0x315E,
+    WI = 0x315F,
+    YU = 0x3160,
+    EU = 0x3161,
+    UI = 0x3162,
+    I = 0x3163
 };
 
 // Syllable composition orders (Unicode 3.12)
@@ -27,18 +61,16 @@ static const uint16_t compounds[][3] = {{G, S, 0x3133}, {N, J, 0x3135}, {N, H, 0
                                         {R, P, 0x313F}, {R, H, 0x3140}, {B, S, 0x3144}};
 
 // Pairs: a letter and what a key makes of it
-static const uint16_t stroke_map[][2] = {{G, K},   {K, G},   {N, D},    {D, T},   {T, N},   {M, B},   {B, P},
-                                         {P, M},   {S, J},   {J, CH},   {CH, S},  {NG, H},  {H, NG},  {A, YA},
-                                         {YA, A},  {EO, YEO}, {YEO, EO}, {O, YO},  {YO, O},  {U, YU},  {YU, U},
-                                         {AE, YAE}, {YAE, AE}, {E, YE},  {YE, E}};
+static const uint16_t stroke_map[][2] = {{G, K},  {K, G},  {N, D},  {D, T},    {T, N},    {M, B},  {B, P},    {P, M},    {S, J},
+                                         {J, CH}, {CH, S}, {NG, H}, {H, NG},   {A, YA},   {YA, A}, {EO, YEO}, {YEO, EO}, {O, YO},
+                                         {YO, O}, {U, YU}, {YU, U}, {AE, YAE}, {YAE, AE}, {E, YE}, {YE, E}};
 static const uint16_t double_map[][2] = {{G, GG}, {GG, G}, {D, DD}, {DD, D}, {B, BB},
                                          {BB, B}, {S, SS}, {SS, S}, {J, JJ}, {JJ, J}};
 // A vowel followed by ㅣ
-static const uint16_t with_i[][2] = {{A, AE}, {YA, YAE}, {EO, E}, {YEO, YE}, {O, OE},
-                                     {WA, WAE}, {U, WI}, {WO, WE}, {EU, UI}};
+static const uint16_t with_i[][2] = {{A, AE}, {YA, YAE}, {EO, E}, {YEO, YE}, {O, OE}, {WA, WAE}, {U, WI}, {WO, WE}, {EU, UI}};
 // The vowel a compound one was made from (backspace)
-static const uint16_t vowel_parts[][2] = {{AE, A}, {YAE, YA}, {E, EO}, {YE, YEO}, {OE, O},  {WAE, WA},
-                                          {WI, U}, {WE, WO},  {UI, EU}, {WA, O},  {WO, U}};
+static const uint16_t vowel_parts[][2] = {{AE, A}, {YAE, YA}, {E, EO},  {YE, YEO}, {OE, O}, {WAE, WA},
+                                          {WI, U}, {WE, WO},  {UI, EU}, {WA, O},   {WO, U}};
 
 static const uint16_t key_letters[HG_KEY_COUNT] = {G, N, A, R, M, O, S, NG, I, 0, EU, 0};
 
@@ -76,8 +108,7 @@ static bool may_follow(uint16_t first, uint16_t c)
     for (int i = 0; i < n; i++) {
         if (compound(first, seen[i]))
             return true;
-        const uint16_t next[2] = {lookup(stroke_map, COUNT(stroke_map), seen[i]),
-                                  lookup(double_map, COUNT(double_map), seen[i])};
+        const uint16_t next[2] = {lookup(stroke_map, COUNT(stroke_map), seen[i]), lookup(double_map, COUNT(double_map), seen[i])};
         for (int k = 0; k < 2; k++)
             if (next[k] && n < COUNT(seen) && index_of(seen, n, next[k]) < 0)
                 seen[n++] = next[k];
@@ -268,8 +299,8 @@ bool hg_backspace(hg_state *s)
             s->last = PART_VOWEL;
             s->vowel_key = (uint8_t)(part == A || part == EO || part == YA || part == YEO ? HG_KEY_AEO
                                      : part == O || part == U || part == YO || part == YU ? HG_KEY_OU
-                                     : part == EU                                       ? HG_KEY_EU
-                                                                                        : HG_KEY_I);
+                                     : part == EU                                         ? HG_KEY_EU
+                                                                                          : HG_KEY_I);
         } else {
             s->last = s->initial ? PART_INITIAL : PART_NONE;
         }
