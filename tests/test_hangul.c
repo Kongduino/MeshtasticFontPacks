@@ -1,4 +1,4 @@
-// Tests of the 나랏글 input (c/hangul.c): key sequences and the text they give. Keys as on the phone's keypad: 1 ㄱ,
+// Tests of the 나랏글 and 2벌식 input (c/hangul.c): key sequences and the text they give. Keys as on the phone's keypad: 1 ㄱ,
 // 2 ㄴ, 3 ㅏㅓ, 4 ㄹ, 5 ㅁ, 6 ㅗㅜ, 7 ㅅ, 8 ㅇ, 9 ㅣ, * 획추가, 0 ㅡ, # 쌍자음; a space finishes the syllable and types a
 // space, < is backspace (inside the syllable being composed, or the last character typed)
 #include "../c/hangul.h"
@@ -59,6 +59,44 @@ static void expect(const char *keys, const char *want)
     count++;
     if (strcmp(got, want) != 0) {
         printf("FAIL \"%s\": got \"%s\", expected \"%s\"\n", keys, got, want);
+        failures++;
+    }
+}
+
+// 2벌식: keys as on a keyboard (uppercase: with Shift); a non-letter finishes the syllable and is typed, < is backspace
+static void type2(const char *keys, char *text)
+{
+    uint32_t cps[256];
+    int n = 0;
+    hg_state s;
+    hg_init(&s);
+    for (const char *k = keys; *k; k++) {
+        const uint16_t letter = hg_dubeol_letter(*k);
+        if (*k == '<') {
+            const hg_backspace_result r = hg_backspace(&s);
+            if ((r == HG_BACKSPACE_NONE || r == HG_BACKSPACE_REJOINED) && n > 0)
+                n--;
+        } else if (letter) {
+            n += hg_type(&s, letter, cps + n);
+        } else {
+            n += hg_flush(&s, cps + n);
+            cps[n++] = (uint8_t)*k;
+        }
+    }
+    n += hg_flush(&s, cps + n);
+    size_t len = 0;
+    for (int i = 0; i < n; i++)
+        len += put_utf8(text + len, cps[i]);
+    text[len] = 0;
+}
+
+static void expect2(const char *keys, const char *want)
+{
+    char got[1024];
+    type2(keys, got);
+    count++;
+    if (strcmp(got, want) != 0) {
+        printf("FAIL 2벌식 \"%s\": got \"%s\", expected \"%s\"\n", keys, got, want);
         failures++;
     }
 }
@@ -164,6 +202,65 @@ int main(void)
     expect("2*3413<", "닭");
     expect("2*341663<<", "닭");
     expect("1327**3<", "간ㅊ");
+
+    // 2벌식: words, as a Korean keyboard types them
+    expect2("gksrmf", "한글");
+    expect2("dkssudgktpdy", "안녕하세요");
+    expect2("ehRoqlqnf", "도깨비불");
+    expect2("rkqt", "값");
+    expect2("rkqtdl", "값이");
+    expect2("rkqtl", "갑시");
+    expect2("ekfr", "닭");
+    expect2("ekfrdl", "닭이");
+    expect2("ekfrl", "달기");
+    expect2("dkswdk", "앉아");
+    expect2("djqtdj", "없어");
+    expect2("rhoscksgdk", "괜찮아");
+    expect2("Tkd", "쌍");
+    expect2("dkTk", "아싸");
+    expect2("dPrl", "예기");
+    expect2("dho", "왜");
+    expect2("dml", "의");
+    expect2("qnpfr", "뷁");
+    expect2("dnl", "위");
+    expect2("gksrmf, 1!", "한글, 1!");
+
+    // 2벌식: letters on their own, and consonants that can't be finals
+    expect2("r", "ㄱ");
+    expect2("rs", "ㄱㄴ");
+    expect2("k", "ㅏ");
+    expect2("kk", "ㅏㅏ");
+    expect2("hk", "ㅘ");
+    expect2("rr", "ㄱㄱ");
+    expect2("dkE", "아ㄸ");
+    expect2("dkEk", "아따");
+    expect2("dkQ", "아ㅃ");
+    expect2("dkW", "아ㅉ");
+    expect2("dkR", "앆");
+    expect2("dkT", "았");
+    expect2("rkr", "각");
+    expect2("rkrr", "각ㄱ");
+    expect2("rkfa", "갊");
+    expect2("rkfaz", "갊ㅋ");
+    expect2("kr", "ㅏㄱ");
+
+    // 2벌식: backspace
+    expect2("dho<", "오");
+    expect2("dhk<", "오");
+    expect2("dhl<", "오");
+    expect2("dnj<", "우");
+    expect2("dnp<", "우");
+    expect2("dml<", "으");
+    expect2("do<", "ㅇ");
+    expect2("dO<", "ㅇ");
+    expect2("rkqt<", "갑");
+    expect2("rkqt<<", "가");
+    expect2("gksrmf<", "한그");
+    expect2("gksrmf<<", "한ㄱ");
+    expect2("rk <", "가");
+    expect2("rk <<", "");
+    expect2("ekfrl<", "닭");
+    expect2("gksrmfrn<", "한긁");
 
     printf("%d tests, %d failures\n", count, failures);
     return failures ? 1 : 0;

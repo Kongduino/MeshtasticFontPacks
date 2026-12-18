@@ -101,16 +101,19 @@ swipes move the highlight. Its `;` key shows 筆 and switches to the stroke pad 
 
 ## Korean input
 
-`c/hangul.c` types Korean with the 나랏글 (Naratgeul) keypad of Samsung phones: 12 keys (ㄱ ㄴ ㅏㅓ / ㄹ ㅁ ㅗㅜ / ㅅ ㅇ
-ㅣ / 획추가 ㅡ 쌍자음), where 획추가 adds a stroke to the letter just typed (ㄴ→ㄷ→ㅌ, ㅇ→ㅎ, ㅏ→ㅑ) and 쌍자음 doubles it
-(ㄱ→ㄲ). Letters build syllables as on the phone, a final consonant moving to the next syllable when a vowel follows.
-Plain C99, no allocation; `tests/test_hangul.c` checks it against what the phone types (`make test`).
+`c/hangul.c` types Korean two ways. On a touch screen or an on-screen keyboard, with the 나랏글 (Naratgeul) keypad of
+Samsung phones: 12 keys (ㄱ ㄴ ㅏㅓ / ㄹ ㅁ ㅗㅜ / ㅅ ㅇ ㅣ / 획추가 ㅡ 쌍자음), where 획추가 adds a stroke to the letter just
+typed (ㄴ→ㄷ→ㅌ, ㅇ→ㅎ, ㅏ→ㅑ) and 쌍자음 doubles it (ㄱ→ㄲ). On a keyboard, with 2벌식 (Dubeolsik), the layout of Korean
+keyboards: each letter key types its letter (Q ㅂ, W ㅈ, E ㄷ, R ㄱ ... H ㅗ, J ㅓ, K ㅏ, L ㅣ ... M ㅡ), Shift ㄲ ㄸ ㅃ ㅆ ㅉ ㅒ ㅖ,
+and two vowels make a compound one (ㅗ+ㅏ ㅘ, ㅜ+ㅔ ㅞ, ㅡ+ㅣ ㅢ). Both build syllables the same way, a final consonant moving
+to the next syllable when a vowel follows. Plain C99, no allocation; `tests/test_hangul.c` checks it against what a phone
+and a keyboard type (`make test`).
 
 It needs a pack with the `hangul` set: all 11,172 syllables and the letters on their own (Compatibility Jamo), 290 KB
 at 16 px. On a device without a keyboard (the Nodara), the on-screen keyboard's mode key (`;`) shows 한 and switches to
-the 12 keys. On the T-Deck Pro, Alt+Space switches the compose screen to 한, and the keys printed with a phone keypad's
-digits type the 나랏글 keys: W E R (1 2 3) ㄱ ㄴ ㅏㅓ, S D F (4 5 6) ㄹ ㅁ ㅗㅜ, Z X C (7 8 9) ㅅ ㅇ ㅣ, A (*) 획추가, mic (0)
-ㅡ, Q (#) 쌍자음. On the T5 E-Paper's touch screen, the 12 keys are tapped (any of a key's three cells).
+the 12 keys. On a keyboard, the compose screen switches to 한 with Alt+Space (T-Deck Pro) or Shift+Space (T-LoRa
+Pager), and the letter keys type 2벌식. On the T5 E-Paper's touch screen, the 12 keys are tapped (any of a key's three
+cells).
 
 ## Cyrillic input
 
